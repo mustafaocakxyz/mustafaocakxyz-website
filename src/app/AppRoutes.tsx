@@ -7,6 +7,7 @@ import { AdminSettingsPage } from './pages/AdminSettingsPage';
 import { AdminShowcasePage } from './pages/AdminShowcasePage';
 import { AdminTeaPage } from './pages/AdminTeaPage';
 import { AdminYcaPage } from './pages/AdminYcaPage';
+import { AdminFormResultsPage } from './pages/AdminFormResultsPage';
 import { AppLoginPage } from './pages/AppLoginPage';
 import { AssistantTestPage } from './pages/AssistantTestPage';
 import { StudentChatPage } from './pages/StudentChatPage';
@@ -31,6 +32,7 @@ export function AppRoutes() {
         <Route path="admin/library" element={<AdminLibraryPage />} />
         <Route path="admin/showcase" element={<AdminShowcasePage />} />
         <Route path="admin/chat" element={<AdminChatPage />} />
+        <Route path="admin/form-sonuclari" element={<AdminFormResultsPage />} />
         <Route path="assistant-test" element={<AssistantTestPage />} />
         <Route path="*" element={<Navigate to="/app" replace />} />
       </Routes>

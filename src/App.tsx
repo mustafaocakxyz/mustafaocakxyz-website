@@ -21,6 +21,7 @@ import { DemoStudentDetailPage } from './pages/demo/DemoStudentDetailPage';
 import { XAkademiPrivacyPage } from './pages/XAkademiPrivacyPage';
 import { XAkademiAccountDeletionPage } from './pages/XAkademiAccountDeletionPage';
 import { XAkademiPasswordResetPage } from './pages/XAkademiPasswordResetPage';
+import { CoachFormPage } from './pages/CoachFormPage';
 
 export default function App() {
   return (
@@ -51,6 +52,7 @@ export default function App() {
         <Route path="/gelisim-programi/odeme" element={<GelisimProgramiPaymentPage />} />
         <Route path="/gelisim-programi/odeme/havale" element={<GelisimProgramiHavalePage />} />
         <Route path="/basvuru" element={<OnboardingFormPage />} />
+        <Route path="/form/:slug" element={<CoachFormPage />} />
       </Routes>
     </BrowserRouter>
   );

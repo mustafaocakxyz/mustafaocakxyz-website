@@ -121,6 +121,7 @@ import {
   ChatGlowButton,
   ChatUnreadBadge,
   TopBarActions,
+  TopBarButton,
   TopBarIconButton,
   TopBarEnd,
   TopBarTitle,
@@ -1319,6 +1320,9 @@ export function AdminPreviewPage() {
     <PreviewShell>
       <PreviewTopBar>
         <TopBarLead>
+          <TopBarButton as={Link} to="/app/admin/form-sonuclari">
+            Form Sonuçları
+          </TopBarButton>
           <TopBarTitle>Admin Paneli</TopBarTitle>
         </TopBarLead>
         <TopBarActions>
