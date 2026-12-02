@@ -43,11 +43,12 @@ jobs:
       - name: Add SPA fallback for client-side routes
         run: |
           cp dist/index.html dist/404.html
-          mkdir -p dist/legal/x-akademi-gizlilik dist/legal/x-akademi-hesap-silme dist/legal/x-akademi-sifre-sifirla dist/form/koray-kalfa
+          mkdir -p dist/legal/x-akademi-gizlilik dist/legal/x-akademi-hesap-silme dist/legal/x-akademi-sifre-sifirla dist/form/koray-kalfa dist/form/nur-okumus
           cp dist/index.html dist/legal/x-akademi-gizlilik/index.html
           cp dist/index.html dist/legal/x-akademi-hesap-silme/index.html
           cp dist/index.html dist/legal/x-akademi-sifre-sifirla/index.html
           cp dist/index.html dist/form/koray-kalfa/index.html
+          cp dist/index.html dist/form/nur-okumus/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
