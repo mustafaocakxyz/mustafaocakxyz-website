@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { fetchPublicActiveStudentCount } from './fetchPublicStudentCount';
 
-export const GELISIM_CAPACITY = 40;
+export const GELISIM_CAPACITY = 42;
 
 export const GELISIM_CAPACITY_FULL_MESSAGE =
   'Şu anda bütün kontenjanlarımız dolu. İlgilendiğin için teşekkürler.';
