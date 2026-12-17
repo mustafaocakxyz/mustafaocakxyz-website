@@ -7,7 +7,7 @@ import { useAppAuth } from '../AppAuthContext';
 import type { StudentSummary } from '../types';
 import { buildDaysFromOffsets, formatDayHeading, toDateKey } from '../utils/dates';
 import { computeCompletionPercent } from '../utils/taskLabel';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 import {
   ContentCard,
   ContentSub,
@@ -80,7 +80,7 @@ const Th = styled.th`
   border-bottom: 1px solid ${t.borderStrong};
   border-right: 1px solid ${t.border};
   white-space: nowrap;
-  background: rgba(15, 23, 42, 0.55);
+  background: ${paint.well(0.55)};
 
   &:last-child {
     border-right: none;
@@ -134,7 +134,7 @@ const HideButton = styled.button`
 
   &:hover {
     color: ${t.text};
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: ${paint.line(0.5)};
   }
 `;
 
@@ -204,7 +204,7 @@ const HiddenChip = styled.button`
   cursor: pointer;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: ${paint.line(0.5)};
   }
 `;
 

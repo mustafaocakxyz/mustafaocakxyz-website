@@ -14,7 +14,7 @@ import { useAppAuth } from '../AppAuthContext';
 import type { NumericStudentGrade, StudentGrade, StudentSummary } from '../types';
 import { isNumericStudentGrade } from '../types';
 import { buildDaysFromOffsets, toDateKey } from '../utils/dates';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 import {
   ContentCard,
   ContentSub,
@@ -72,7 +72,7 @@ const Th = styled.th`
   border-bottom: 1px solid ${t.borderStrong};
   border-right: 1px solid ${t.border};
   white-space: nowrap;
-  background: rgba(15, 23, 42, 0.55);
+  background: ${paint.well(0.55)};
 
   &:last-child {
     border-right: none;
@@ -126,7 +126,7 @@ const HideButton = styled.button`
 
   &:hover {
     color: ${t.text};
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: ${paint.line(0.5)};
   }
 
   &:disabled {
@@ -142,7 +142,7 @@ const MeetToggleButton = styled(HideButton)<{ $on?: boolean }>`
 
   &:hover {
     color: ${({ $on }) => ($on ? 'rgba(255, 247, 237, 1)' : t.text)};
-    border-color: ${({ $on }) => ($on ? 'rgba(251, 146, 60, 0.75)' : 'rgba(96, 165, 250, 0.5)')};
+    border-color: ${({ $on }) => ($on ? 'rgba(251, 146, 60, 0.75)' : paint.line(0.5))};
   }
 `;
 
@@ -230,7 +230,7 @@ const HiddenChip = styled.button`
   cursor: pointer;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: ${paint.line(0.5)};
   }
 `;
 

@@ -17,7 +17,7 @@ import type {
 } from '../types';
 import { earningsContributionLabel, nextEarningsContribution } from '../types';
 import { adminResetStudentPassword } from '../../lib/adminResetPassword';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 import {
   ContentCard,
   ContentSub,
@@ -59,7 +59,7 @@ const SettingsAction = styled(Link)`
   cursor: pointer;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: ${paint.line(0.5)};
   }
 `;
 
@@ -81,7 +81,7 @@ const SettingsButton = styled.button`
   text-align: left;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: ${paint.line(0.5)};
   }
 `;
 
@@ -160,7 +160,7 @@ const ToggleChip = styled.button<{ $on: boolean; $busy?: boolean; $accent?: 'gre
           : 'rgba(52, 211, 153, 0.45)'};
   background: ${({ $on, $accent }) =>
     !$on
-      ? 'rgba(15, 23, 42, 0.45)'
+      ? paint.well(0.45)
       : $accent === 'orange'
         ? 'rgba(234, 88, 12, 0.16)'
         : 'rgba(52, 211, 153, 0.14)'};
@@ -170,7 +170,7 @@ const ToggleChip = styled.button<{ $on: boolean; $busy?: boolean; $accent?: 'gre
   opacity: ${({ $busy }) => ($busy ? 0.7 : 1)};
 
   &:hover:not(:disabled) {
-    border-color: rgba(96, 165, 250, 0.45);
+    border-color: ${paint.line(0.45)};
   }
 
   &:disabled {
@@ -243,14 +243,14 @@ const ResetInput = styled.input`
   padding: 8px 10px;
   border-radius: 10px;
   border: 1px solid ${t.borderStrong};
-  background: rgba(15, 23, 42, 0.55);
+  background: ${paint.well(0.55)};
   color: ${t.text};
   font: inherit;
   font-size: 0.82rem;
 
   &:focus {
     outline: none;
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: ${paint.line(0.5)};
   }
 `;
 
@@ -259,7 +259,7 @@ const ResetSelect = styled.select`
   padding: 8px 10px;
   border-radius: 10px;
   border: 1px solid ${t.borderStrong};
-  background: rgba(15, 23, 42, 0.55);
+  background: ${paint.well(0.55)};
   color: ${t.text};
   font: inherit;
   font-size: 0.82rem;
@@ -270,9 +270,9 @@ const ResetButton = styled.button<{ $variant?: 'danger' | 'primary' }>`
   border-radius: 10px;
   border: 1px solid
     ${({ $variant }) =>
-      $variant === 'danger' ? 'rgba(248, 113, 113, 0.45)' : 'rgba(96, 165, 250, 0.45)'};
+      $variant === 'danger' ? 'rgba(248, 113, 113, 0.45)' : paint.line(0.45)};
   background: ${({ $variant }) =>
-    $variant === 'danger' ? 'rgba(248, 113, 113, 0.14)' : 'rgba(59, 130, 246, 0.16)'};
+    $variant === 'danger' ? 'rgba(248, 113, 113, 0.14)' : paint.fill(0.16)};
   color: ${t.text};
   font: inherit;
   font-size: 0.78rem;

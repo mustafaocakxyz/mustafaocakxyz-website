@@ -8,7 +8,7 @@ import {
   updateStudentShowcaseHighlights,
 } from '../api/appData';
 import { useAppAuth } from '../AppAuthContext';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 import {
   AccentButton,
   ContentCard,
@@ -55,12 +55,12 @@ const StudentRow = styled.div<{ $selected: boolean }>`
   border-radius: ${t.radiusMd};
   border: 2px solid
     ${({ $selected }) =>
-      $selected ? 'rgba(96, 165, 250, 0.55)' : t.border};
+      $selected ? paint.line(0.55) : t.border};
   background: ${({ $selected }) =>
-    $selected ? 'rgba(59, 130, 246, 0.14)' : t.panel2};
+    $selected ? paint.fill(0.14) : t.panel2};
   box-shadow: ${({ $selected }) =>
     $selected
-      ? '0 0 0 1px rgba(96, 165, 250, 0.2), 0 0 20px rgba(59, 130, 246, 0.28)'
+      ? 'var(--admin-selection-shadow, 0 0 0 1px rgba(96, 165, 250, 0.2), 0 0 20px rgba(59, 130, 246, 0.28))'
       : 'none'};
 `;
 
@@ -95,13 +95,13 @@ const OrderButton = styled.button`
   height: 22px;
   border: none;
   border-radius: 8px;
-  background: rgba(15, 23, 42, 0.55);
+  background: ${paint.well(0.55)};
   color: ${t.muted};
   cursor: pointer;
 
   &:hover:not(:disabled) {
     color: ${t.text};
-    background: rgba(59, 130, 246, 0.18);
+    background: ${paint.fill(0.18)};
   }
 
   &:disabled {
@@ -152,8 +152,8 @@ const PillInput = styled.input`
   outline: none;
 
   &:focus {
-    border-color: rgba(96, 165, 250, 0.55);
-    background: rgba(30, 41, 59, 0.92);
+    border-color: ${paint.line(0.55)};
+    background: ${paint.hover};
   }
 
   &::placeholder {
@@ -176,7 +176,7 @@ const IconActionButton = styled.button`
 
   &:hover:not(:disabled) {
     color: ${t.text};
-    border-color: rgba(96, 165, 250, 0.45);
+    border-color: ${paint.line(0.45)};
   }
 
   &:disabled {
@@ -201,8 +201,8 @@ const AddPillButton = styled.button`
   margin-top: 4px;
   padding: 9px 14px;
   border-radius: 999px;
-  border: 1px dashed rgba(96, 165, 250, 0.45);
-  background: rgba(59, 130, 246, 0.08);
+  border: 1px dashed ${paint.line(0.45)};
+  background: ${paint.fill(0.08)};
   color: rgba(147, 197, 253, 0.95);
   font: inherit;
   font-size: 0.85rem;
@@ -210,8 +210,8 @@ const AddPillButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    background: rgba(59, 130, 246, 0.14);
-    border-color: rgba(96, 165, 250, 0.65);
+    background: ${paint.fill(0.14)};
+    border-color: ${paint.line(0.65)};
   }
 `;
 

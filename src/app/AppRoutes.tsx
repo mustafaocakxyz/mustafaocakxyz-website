@@ -14,10 +14,12 @@ import { StudentChatPage } from './pages/StudentChatPage';
 import { StudentDashboardPage } from './pages/StudentDashboardPage';
 import { StudentDenemesPage } from './pages/StudentDenemesPage';
 import { StudentKonuPage } from './pages/StudentKonuPage';
+import { AdminDesignStudy } from './preview/AdminDesignStudy';
 
 export function AppRoutes() {
   return (
     <AppAuthProvider>
+      <AdminDesignStudy />
       <Routes>
         <Route index element={<AppLoginPage />} />
         <Route path="student" element={<StudentDashboardPage />} />

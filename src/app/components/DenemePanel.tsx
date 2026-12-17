@@ -14,7 +14,7 @@ import {
   type DenemeLeafDef,
   type DenemeTypeId,
 } from '../data/denemeTypes';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 import type { DenemeEntry, DenemeEntryInput, DenemeLeafScore } from '../types';
 import { toDateKey } from '../utils/dates';
 import {
@@ -836,7 +836,7 @@ const AddIconButton = styled.button`
   cursor: pointer;
 
   &:hover {
-    background: rgba(199, 44, 121, 0.28);
+    background: var(--admin-action-hover, rgba(199, 44, 121, 0.28));
   }
 `;
 
@@ -906,7 +906,7 @@ const fieldStyles = `
   color-scheme: dark;
 
   &:focus {
-    border-color: rgba(96, 165, 250, 0.55);
+    border-color: ${paint.line(0.55)};
   }
 
   &::placeholder {
@@ -929,7 +929,7 @@ const ScoreBlock = styled.div`
   padding: 12px;
   border-radius: ${t.radiusMd};
   border: 1px solid ${t.border};
-  background: rgba(15, 23, 42, 0.55);
+  background: ${paint.well(0.55)};
 `;
 
 const ScoreHead = styled.div`
@@ -1094,7 +1094,7 @@ const CardList = styled.div`
 const Card = styled.div`
   border-radius: ${t.radiusMd};
   border: 1px solid ${t.border};
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.88));
+  background: var(--admin-exam, linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.88)));
   overflow: hidden;
 `;
 
@@ -1375,7 +1375,7 @@ const GenelSummaryCard = styled.div`
   gap: 6px;
   padding: 10px 8px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.5);
+  background: ${paint.well(0.5)};
   border: 1px solid ${t.border};
   min-width: 0;
 `;
@@ -1386,7 +1386,7 @@ const GenelBreakdownCard = styled.div`
   gap: 8px;
   padding: 10px 8px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.5);
+  background: ${paint.well(0.5)};
   border: 1px solid ${t.border};
   min-width: 0;
   min-height: 180px;
@@ -1431,7 +1431,7 @@ const GenelLeafRow = styled.div`
   min-height: 0;
   padding: 6px 8px;
   border-radius: 10px;
-  background: rgba(30, 41, 59, 0.75);
+  background: var(--admin-surface, rgba(30, 41, 59, 0.75));
   border: 1px solid ${t.border};
 `;
 
@@ -1448,7 +1448,7 @@ const BranchSection = styled.div`
   gap: 6px;
   padding: 8px;
   border-radius: 12px;
-  background: rgba(15, 23, 42, 0.45);
+  background: ${paint.well(0.45)};
   border: 1px solid ${t.border};
   min-width: 0;
 `;
@@ -1479,7 +1479,7 @@ const LeafCard = styled.div`
   gap: 5px;
   padding: 8px;
   border-radius: 10px;
-  background: rgba(30, 41, 59, 0.75);
+  background: var(--admin-surface, rgba(30, 41, 59, 0.75));
   border: 1px solid ${t.border};
 `;
 

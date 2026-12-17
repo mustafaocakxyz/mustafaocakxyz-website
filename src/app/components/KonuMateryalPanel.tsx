@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import { AlertTriangle, BookOpen, Check, ChevronLeft, Library, Minus, Plus, Search, Settings2, Trash2, X } from 'lucide-react';
 import { formatDenemeNet } from '../data/denemeTypes';
 import { averageSubjectDenemeNet } from '../data/subjectDenemeSources';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 import {
   ProgressFill,
   ProgressTrack,
@@ -960,7 +960,7 @@ const AddBoxButton = styled.button`
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: rgba(199, 44, 121, 0.28);
+    background: var(--admin-action-hover, rgba(199, 44, 121, 0.28));
   }
 
   &:disabled {
@@ -1090,8 +1090,8 @@ const PickerItemButton = styled.button`
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    border-color: rgba(96, 165, 250, 0.55);
-    background: rgba(59, 130, 246, 0.12);
+    border-color: ${paint.line(0.55)};
+    background: ${paint.fill(0.12)};
   }
 
   &:disabled {
@@ -1129,7 +1129,7 @@ const Tile = styled.div`
   width: 100%;
   border-radius: ${t.radiusMd};
   border: 1px solid ${t.border};
-  background: linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.88));
+  background: var(--admin-exam, linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.88)));
   overflow: hidden;
 `;
 
@@ -1414,7 +1414,7 @@ const DetailTopicCard = styled.div`
   padding: 12px 14px;
   border-radius: ${t.radiusMd};
   border: 1px solid ${t.border};
-  background: rgba(15, 23, 42, 0.45);
+  background: ${paint.well(0.45)};
   min-width: 0;
 
   @media (max-width: 820px) {
@@ -1484,13 +1484,13 @@ const StatusChip = styled.button<{ $status: TopicStatus; $active: boolean }>`
     ${({ $status, $active }) => {
       if (!$active) return t.border;
       if ($status === 'none') return 'rgba(226, 232, 240, 0.45)';
-      if ($status === 'current') return 'rgba(96, 165, 250, 0.65)';
+      if ($status === 'current') return paint.line(0.65);
       if ($status === 'completed_warn') return 'rgba(251, 191, 36, 0.65)';
       return 'rgba(52, 211, 153, 0.65)';
     }};
   background: ${({ $status }) => {
     if ($status === 'none') return 'rgba(226, 232, 240, 0.16)';
-    if ($status === 'current') return 'rgba(96, 165, 250, 0.22)';
+    if ($status === 'current') return paint.line(0.22);
     if ($status === 'completed_warn') return 'rgba(251, 191, 36, 0.2)';
     return 'rgba(52, 211, 153, 0.2)';
   }};
@@ -1512,7 +1512,7 @@ const StatusChip = styled.button<{ $status: TopicStatus; $active: boolean }>`
       ? $status === 'none'
         ? '0 0 0 1px rgba(226, 232, 240, 0.18)'
         : $status === 'current'
-          ? '0 0 0 1px rgba(96, 165, 250, 0.28)'
+          ? 'var(--admin-selection-shadow, 0 0 0 1px rgba(96, 165, 250, 0.28))'
           : $status === 'completed_warn'
             ? '0 0 0 1px rgba(251, 191, 36, 0.28)'
             : '0 0 0 1px rgba(52, 211, 153, 0.28)'
@@ -1555,7 +1555,7 @@ const SubjectTopicRow = styled.div`
   padding: 12px 14px;
   border-radius: ${t.radiusMd};
   border: 1px solid ${t.border};
-  background: rgba(15, 23, 42, 0.45);
+  background: ${paint.well(0.45)};
   min-width: 0;
 
   @media (max-width: 640px) {

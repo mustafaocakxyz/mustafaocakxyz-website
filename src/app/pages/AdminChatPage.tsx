@@ -24,7 +24,7 @@ import {
   updateOwnChatMessage,
 } from '../api/appData';
 import { useAppAuth } from '../AppAuthContext';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 import {
   ContentCard,
   ContentSub,
@@ -59,7 +59,7 @@ const CHAT_STAGE_HEIGHT = 'calc(100dvh - 200px)';
 
 const ChatLayout = styled.div`
   display: grid;
-  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, var(--admin-inbox-width, 280px)) minmax(0, 1fr);
   gap: 18px;
   align-items: stretch;
   height: ${CHAT_STAGE_HEIGHT};
@@ -84,7 +84,8 @@ const ChatSidebar = styled.aside`
   padding: 14px;
   border-radius: ${t.radiusLg};
   border: 1px solid ${t.border};
-  background: ${t.panel};
+  background: var(--admin-face, ${t.panel});
+  box-shadow: var(--admin-depth, none);
   overflow: hidden;
   box-sizing: border-box;
 
@@ -113,15 +114,15 @@ const SortToggleButton = styled.button<{ $active: boolean }>`
   padding: 0;
   border-radius: ${t.radiusSm};
   border: 1px solid
-    ${({ $active }) => ($active ? 'rgba(96, 165, 250, 0.55)' : t.border)};
-  background: ${({ $active }) => ($active ? 'rgba(59, 130, 246, 0.14)' : t.panel2)};
-  color: ${({ $active }) => ($active ? 'rgba(191, 219, 254, 0.98)' : t.muted)};
+    ${({ $active }) => ($active ? paint.line(0.55) : t.border)};
+  background: ${({ $active }) => ($active ? paint.fill(0.14) : t.panel2)};
+  color: ${({ $active }) => ($active ? paint.ink : t.muted)};
   cursor: pointer;
   box-shadow: ${({ $active }) =>
-    $active ? '0 0 0 1px rgba(96, 165, 250, 0.2), 0 0 12px rgba(59, 130, 246, 0.18)' : 'none'};
+    $active ? 'var(--admin-selection-shadow, 0 0 0 1px rgba(96, 165, 250, 0.2), 0 0 12px rgba(59, 130, 246, 0.18))' : 'none'};
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.45);
+    border-color: ${paint.line(0.45)};
     color: ${t.text};
   }
 `;
@@ -135,19 +136,19 @@ const UnreadFilterButton = styled.button<{ $active: boolean }>`
   padding: 0 10px;
   border-radius: 999px;
   border: 1px solid
-    ${({ $active }) => ($active ? 'rgba(96, 165, 250, 0.55)' : t.border)};
-  background: ${({ $active }) => ($active ? 'rgba(59, 130, 246, 0.14)' : t.panel2)};
-  color: ${({ $active }) => ($active ? 'rgba(191, 219, 254, 0.98)' : t.muted)};
+    ${({ $active }) => ($active ? paint.line(0.55) : t.border)};
+  background: ${({ $active }) => ($active ? paint.fill(0.14) : t.panel2)};
+  color: ${({ $active }) => ($active ? paint.ink : t.muted)};
   font: inherit;
   font-size: 0.72rem;
   font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   box-shadow: ${({ $active }) =>
-    $active ? '0 0 0 1px rgba(96, 165, 250, 0.2), 0 0 12px rgba(59, 130, 246, 0.18)' : 'none'};
+    $active ? 'var(--admin-selection-shadow, 0 0 0 1px rgba(96, 165, 250, 0.2), 0 0 12px rgba(59, 130, 246, 0.18))' : 'none'};
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.45);
+    border-color: ${paint.line(0.45)};
     color: ${t.text};
   }
 `;
@@ -177,15 +178,15 @@ const InboxRow = styled.div<{ $selected: boolean }>`
   align-items: center;
   width: 100%;
   border-radius: ${t.radiusMd};
-  border: 1px solid ${({ $selected }) => ($selected ? 'rgba(96, 165, 250, 0.55)' : t.border)};
-  background: ${({ $selected }) => ($selected ? 'rgba(59, 130, 246, 0.14)' : t.panel2)};
+  border: 1px solid ${({ $selected }) => ($selected ? paint.line(0.55) : t.border)};
+  background: ${({ $selected }) => ($selected ? paint.fill(0.14) : t.panel2)};
   color: inherit;
   box-shadow: ${({ $selected }) =>
-    $selected ? '0 0 0 1px rgba(96, 165, 250, 0.2), 0 0 16px rgba(59, 130, 246, 0.22)' : 'none'};
+    $selected ? 'var(--admin-selection-shadow, 0 0 0 1px rgba(96, 165, 250, 0.2), 0 0 16px rgba(59, 130, 246, 0.22))' : 'none'};
   transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.4);
+    border-color: ${paint.line(0.4)};
   }
 `;
 
@@ -218,7 +219,7 @@ const InboxMenuButton = styled.button`
   &:hover,
   &[aria-expanded='true'] {
     border-color: ${t.border};
-    background: rgba(15, 23, 42, 0.55);
+    background: ${paint.well(0.55)};
     color: ${t.text};
   }
 `;
@@ -249,7 +250,7 @@ const InboxMenuItem = styled.button`
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: rgba(59, 130, 246, 0.16);
+    background: ${paint.fill(0.16)};
   }
 
   &:disabled {
@@ -404,7 +405,7 @@ const DayDividerLabel = styled.span`
   padding: 4px 10px;
   border-radius: 999px;
   border: 1px solid ${t.border};
-  background: rgba(15, 23, 42, 0.55);
+  background: ${paint.well(0.55)};
   color: ${t.mutedSoft};
   font-size: 0.72rem;
   font-weight: 700;
@@ -470,7 +471,7 @@ const BubbleIconButton = styled.button<{ $danger?: boolean }>`
 
   &:hover:not(:disabled) {
     border-color: ${t.border};
-    background: rgba(15, 23, 42, 0.45);
+    background: ${paint.well(0.45)};
     color: ${({ $danger }) => ($danger ? t.danger : t.text)};
   }
 
@@ -489,7 +490,7 @@ const EditArea = styled.textarea`
   padding: 8px 10px;
   border-radius: ${t.radiusSm};
   border: 1px solid ${t.borderStrong};
-  background: rgba(15, 23, 42, 0.55);
+  background: ${paint.well(0.55)};
   color: ${t.text};
   font-size: 0.92rem;
   font-family: inherit;
@@ -517,7 +518,7 @@ const QuietAction = styled.button`
 
   &:hover:not(:disabled) {
     color: ${t.text};
-    border-color: rgba(96, 165, 250, 0.45);
+    border-color: ${paint.line(0.45)};
   }
 
   &:disabled {
@@ -587,7 +588,7 @@ const VoicePlayIcon = styled.span`
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: linear-gradient(135deg, ${t.accent} 0%, #9d174d 100%);
+  background: ${paint.brandFill};
   color: #fff;
   font-size: 0.85rem;
   flex-shrink: 0;
@@ -630,7 +631,7 @@ const AttachButton = styled.label`
   }
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: ${paint.line(0.5)};
     color: ${t.text};
   }
 `;
@@ -689,7 +690,7 @@ const SendButton = styled.button`
   padding: 12px 18px;
   border-radius: 999px;
   border: 1px solid ${t.accentBorder};
-  background: linear-gradient(135deg, ${t.accent} 0%, #9d174d 100%);
+  background: ${paint.brandFill};
   color: white;
   font-weight: 800;
   font-family: inherit;
@@ -1021,6 +1022,7 @@ export function AdminChatPage() {
   const [inboxMenu, setInboxMenu] = useState<InboxMenuState | null>(null);
   const [markingUnread, setMarkingUnread] = useState(false);
   const listRef = useRef<HTMLDivElement | null>(null);
+  const composerRef = useRef<HTMLTextAreaElement | null>(null);
   const imageInputRef = useRef<HTMLInputElement | null>(null);
   const docInputRef = useRef<HTMLInputElement | null>(null);
   const inboxMenuRef = useRef<HTMLDivElement | null>(null);
@@ -1306,6 +1308,7 @@ export function AdminChatPage() {
   const handleSend = async (event: FormEvent) => {
     event.preventDefault();
     if (!threadId || !draft.trim() || sending) return;
+    composerRef.current?.focus({ preventScroll: true });
     setSending(true);
     setError('');
     const text = draft;
@@ -1802,14 +1805,16 @@ export function AdminChatPage() {
                 </AttachRow>
                 <Composer onSubmit={(event) => void handleSend(event)}>
                   <ComposerInput
+                    ref={composerRef}
                     value={draft}
                     placeholder="Mesaj yaz..."
-                    disabled={!threadId || sending}
+                    disabled={!threadId}
+                    readOnly={sending}
                     onChange={(event) => setDraft(event.target.value)}
                     onKeyDown={(event) => {
-                      if (event.key === 'Enter' && !event.shiftKey) {
+                      if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
                         event.preventDefault();
-                        void handleSend(event as unknown as FormEvent);
+                        event.currentTarget.form?.requestSubmit();
                       }
                     }}
                   />

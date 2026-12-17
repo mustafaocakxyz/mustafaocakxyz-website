@@ -25,7 +25,7 @@ import {
   toDateKey,
 } from '../utils/dates';
 import { composeTaskLabel } from '../utils/taskLabel';
-import { preview as t } from './adminPreviewTheme';
+import { adminPaint as paint, preview as t } from './adminPreviewTheme';
 import {
   ContentTitle,
   NestedCard,
@@ -45,7 +45,7 @@ const TaskItem = styled.div`
   padding: 12px 14px;
   border-radius: ${t.radiusMd};
   border: 1px solid ${t.border};
-  background: ${t.panel2};
+  background: var(--admin-task-row, ${t.panel2});
 `;
 
 const TaskRow = styled.div<{ $completed: boolean }>`
@@ -70,7 +70,7 @@ const LinkChip = styled.span`
   padding: 4px 8px;
   border-radius: 999px;
   border: 1px solid ${t.border};
-  background: rgba(15, 23, 42, 0.55);
+  background: ${paint.well(0.55)};
   color: ${t.muted};
   font-size: 0.72rem;
   font-weight: 700;
@@ -107,9 +107,9 @@ const StatusIndicator = styled.span<{ $checked: boolean }>`
   flex-shrink: 0;
   border-radius: 8px;
   border: 1px solid
-    ${({ $checked }) => ($checked ? 'rgba(96, 165, 250, 0.7)' : t.borderStrong)};
+    ${({ $checked }) => ($checked ? paint.line(0.7) : t.borderStrong)};
   background: ${({ $checked }) =>
-    $checked ? 'rgba(59, 130, 246, 0.28)' : 'rgba(15, 23, 42, 0.5)'};
+    $checked ? paint.fill(0.28) : paint.well(0.5)};
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -130,8 +130,8 @@ const DurationPill = styled.span`
   padding: 4px 8px;
   border-radius: 999px;
   border: 1px solid ${t.border};
-  background: rgba(59, 130, 246, 0.12);
-  color: rgba(191, 219, 254, 0.95);
+  background: var(--admin-duration-bg, rgba(59, 130, 246, 0.12));
+  color: var(--admin-duration-ink, rgba(191, 219, 254, 0.95));
   font-size: 0.72rem;
   font-weight: 700;
 `;
@@ -141,7 +141,7 @@ const TaskInput = styled.input`
   min-width: 0;
   padding: 10px 12px;
   border-radius: ${t.radiusSm};
-  border: 1px solid rgba(96, 165, 250, 0.45);
+  border: 1px solid ${paint.line(0.45)};
   background: ${t.panel};
   color: ${t.text};
   font: inherit;
@@ -164,12 +164,12 @@ const IconButton = styled.button<{ $danger?: boolean; $primary?: boolean }>`
       $danger
         ? 'rgba(248, 113, 113, 0.4)'
         : $primary
-          ? 'rgba(96, 165, 250, 0.45)'
+          ? paint.line(0.45)
           : t.borderStrong};
   background: ${({ $primary }) =>
-    $primary ? 'rgba(59, 130, 246, 0.16)' : t.panel};
+    $primary ? paint.fill(0.16) : t.panel};
   color: ${({ $danger, $primary }) =>
-    $danger ? t.danger : $primary ? 'rgba(191, 219, 254, 0.98)' : t.muted};
+    $danger ? t.danger : $primary ? paint.ink : t.muted};
   font: inherit;
   font-size: 0.82rem;
   font-weight: 700;
@@ -178,7 +178,7 @@ const IconButton = styled.button<{ $danger?: boolean; $primary?: boolean }>`
   &:hover:not(:disabled) {
     color: ${t.text};
     border-color: ${({ $danger }) =>
-      $danger ? 'rgba(248, 113, 113, 0.6)' : 'rgba(96, 165, 250, 0.55)'};
+      $danger ? 'rgba(248, 113, 113, 0.6)' : paint.line(0.55)};
   }
 
   &:disabled {
@@ -210,7 +210,7 @@ const AddInput = styled.input`
   outline: none;
 
   &:focus {
-    border-color: rgba(96, 165, 250, 0.55);
+    border-color: ${paint.line(0.55)};
   }
 
   &::placeholder {
@@ -225,10 +225,10 @@ const AddButton = styled.button`
   gap: 6px;
   padding: 0 18px;
   min-height: 46px;
-  border: 1px solid rgba(96, 165, 250, 0.5);
+  border: 1px solid ${paint.line(0.5)};
   border-radius: ${t.radiusMd};
-  background: rgba(59, 130, 246, 0.2);
-  color: rgba(219, 234, 254, 0.98);
+  background: var(--admin-primary-fill, ${paint.fill(0.2)});
+  color: var(--admin-primary-ink, ${paint.brightInk});
   font: inherit;
   font-size: 0.88rem;
   font-weight: 800;
@@ -236,7 +236,7 @@ const AddButton = styled.button`
   white-space: nowrap;
 
   &:hover {
-    background: rgba(59, 130, 246, 0.28);
+    background: var(--admin-primary-hover, ${paint.fill(0.28)});
   }
 `;
 
@@ -303,7 +303,7 @@ const fieldControl = `
   color-scheme: dark;
 
   &:focus {
-    border-color: rgba(96, 165, 250, 0.55);
+    border-color: ${paint.line(0.55)};
   }
 
   &::placeholder {
@@ -358,15 +358,15 @@ const JoinLink = styled.a`
   gap: 8px;
   padding: 10px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(96, 165, 250, 0.45);
-  background: rgba(59, 130, 246, 0.16);
-  color: rgba(191, 219, 254, 0.98);
+  border: 1px solid ${paint.line(0.45)};
+  background: ${paint.fill(0.16)};
+  color: ${paint.ink};
   font-size: 0.86rem;
   font-weight: 700;
   text-decoration: none;
 
   &:hover {
-    background: rgba(59, 130, 246, 0.24);
+    background: ${paint.fill(0.24)};
   }
 `;
 
@@ -399,16 +399,16 @@ const PlanButton = styled.button`
   width: 100%;
   padding: 14px 18px;
   border-radius: ${t.radiusMd};
-  border: 1px solid rgba(96, 165, 250, 0.5);
-  background: rgba(59, 130, 246, 0.18);
-  color: rgba(219, 234, 254, 0.98);
+  border: 1px solid ${paint.line(0.5)};
+  background: ${paint.fill(0.18)};
+  color: ${paint.brightInk};
   font: inherit;
   font-size: 0.92rem;
   font-weight: 800;
   cursor: pointer;
 
   &:hover {
-    background: rgba(59, 130, 246, 0.26);
+    background: ${paint.fill(0.26)};
   }
 `;
 
@@ -445,7 +445,7 @@ const NoteMinimizeButton = styled.button`
 
   &:hover {
     color: ${t.text};
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: ${paint.line(0.5)};
   }
 `;
 
@@ -456,26 +456,28 @@ const NoteFab = styled.button`
   width: 48px;
   height: 48px;
   border-radius: 16px;
-  border: 1px solid rgba(96, 165, 250, 0.45);
-  background: rgba(59, 130, 246, 0.16);
-  color: rgba(191, 219, 254, 0.98);
+  border: 1px solid ${paint.line(0.45)};
+  background: ${paint.fill(0.16)};
+  color: ${paint.ink};
   cursor: pointer;
-  box-shadow: 0 0 16px rgba(59, 130, 246, 0.18);
+  box-shadow: var(--admin-selection-shadow, 0 0 16px rgba(59, 130, 246, 0.18));
 
   &:hover {
-    background: rgba(59, 130, 246, 0.24);
+    background: ${paint.fill(0.24)};
   }
 `;
 
 const DayNoteCard = styled(NestedCard)`
   position: relative;
   min-height: 356px;
+  border-inline-start: var(--admin-note-edge, 1px solid ${t.border});
 `;
 
 /** Sits in the right viewport gutter; does not shrink the main frame. */
 const DayNoteRail = styled.aside<{ $top: number | null }>`
+  --day-note-top: ${({ $top }) => ($top == null ? '22px' : `${$top}px`)};
   position: absolute;
-  top: ${({ $top }) => ($top == null ? '22px' : `${$top}px`)};
+  top: var(--day-note-top);
   left: calc(var(--preview-frame-left) + var(--preview-frame-max) + 14px);
   width: min(300px, calc(100% - var(--preview-frame-left) - var(--preview-frame-max) - 28px));
   z-index: 2;
@@ -491,17 +493,17 @@ const DayNoteRail = styled.aside<{ $top: number | null }>`
     width: 100%;
     max-width: var(--preview-frame-max);
     box-sizing: border-box;
-    padding: 0 48px 40px;
+    padding: 0 var(--admin-frame-padding, 48px) 40px;
     margin-top: -24px;
     margin-left: var(--preview-frame-left);
   }
 
   @media (max-width: 1100px) {
-    padding: 0 32px 40px;
+    padding: 0 var(--admin-frame-padding, 32px) 40px;
   }
 
   @media (max-width: 768px) {
-    padding: 0 16px 32px;
+    padding: 0 var(--admin-frame-padding, 16px) 32px;
   }
 `;
 

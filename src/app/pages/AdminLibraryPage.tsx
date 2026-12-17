@@ -13,7 +13,7 @@ import {
   type LibraryMaterial,
   type LibraryMaterialKind,
 } from '../data/libraryMaterials';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 import {
   ContentCard,
   ContentSub,
@@ -127,8 +127,8 @@ const AccordionList = styled.div`
 
 const AccordionItem = styled.div<{ $open: boolean }>`
   border-radius: 10px;
-  border: 1px solid ${({ $open }) => ($open ? 'rgba(96, 165, 250, 0.4)' : t.border)};
-  background: ${({ $open }) => ($open ? 'rgba(59, 130, 246, 0.1)' : t.panel2)};
+  border: 1px solid ${({ $open }) => ($open ? paint.line(0.4) : t.border)};
+  background: ${({ $open }) => ($open ? paint.fill(0.1) : t.panel2)};
   overflow: hidden;
 `;
 
@@ -187,7 +187,7 @@ const TestChip = styled.span`
   padding: 3px 7px;
   border-radius: 999px;
   border: 1px solid rgba(148, 163, 184, 0.18);
-  background: rgba(15, 23, 42, 0.65);
+  background: ${paint.well(0.65)};
   font-size: 0.7rem;
   font-weight: 700;
   color: rgba(248, 250, 252, 0.9);

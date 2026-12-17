@@ -127,7 +127,7 @@ import {
   TopBarTitle,
 } from '../preview/AdminPreviewUi';
 import { resolvePublicDaysInProgram } from '../../lib/fetchPublicStudentShowcase';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 
 const TopBarLead = styled.div`
   justify-self: start;
@@ -280,7 +280,7 @@ const BootSpinner = styled.div`
   height: 42px;
   border-radius: 50%;
   border: 3px solid rgba(148, 163, 184, 0.22);
-  border-top-color: rgba(96, 165, 250, 0.95);
+  border-top-color: ${paint.line(0.95)};
   animation: ${bootSpin} 0.75s linear infinite;
 `;
 
@@ -303,7 +303,7 @@ const BootTrack = styled.div`
   width: min(320px, 100%);
   height: 8px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.65);
+  background: ${paint.well(0.65)};
   border: 1px solid ${t.border};
   overflow: hidden;
 `;
@@ -312,7 +312,7 @@ const BootFill = styled.div<{ $pct: number }>`
   height: 100%;
   width: ${({ $pct }) => `${Math.max(0, Math.min(100, $pct))}%`};
   border-radius: inherit;
-  background: linear-gradient(90deg, rgba(59, 130, 246, 0.85), rgba(96, 165, 250, 0.95));
+  background: linear-gradient(90deg, ${paint.fill(0.85)}, ${paint.line(0.95)});
   transition: width 0.25s ease;
 `;
 

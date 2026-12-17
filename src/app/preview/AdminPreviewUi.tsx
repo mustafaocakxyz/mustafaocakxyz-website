@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import styled, { css } from 'styled-components';
 import { formatDayPill, toDateKey } from '../utils/dates';
-import { preview as t } from './adminPreviewTheme';
+import { adminPaint as paint, preview as t } from './adminPreviewTheme';
 
 export const PreviewShell = styled.div`
   width: 100%;
@@ -74,7 +74,7 @@ export const TopBarButton = styled.button`
   align-items: center;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.5);
+    border-color: ${paint.line(0.5)};
     color: ${t.text};
   }
 
@@ -99,16 +99,14 @@ export const ChatGlowButton = styled(TopBarButton)<{ $active?: boolean }>`
     $active
       ? css`
           border-color: rgba(251, 146, 60, 0.85);
-          background: #ea580c;
-          color: #fff7ed;
+          background: ${paint.unreadFill};
+          color: ${paint.unreadInk};
           font-weight: 800;
-          box-shadow:
-            0 0 0 1px rgba(234, 88, 12, 0.35),
-            0 0 18px rgba(249, 115, 22, 0.55);
+          box-shadow: ${paint.unreadShadow};
 
           &:hover {
             border-color: rgba(253, 186, 116, 0.95);
-            background: #f97316;
+            background: ${paint.unreadHover};
             color: #ffffff;
           }
         `
@@ -339,17 +337,17 @@ export const AccentButton = styled.button`
   flex-shrink: 0;
   padding: 8px 14px;
   border-radius: 999px;
-  border: 1px solid rgba(96, 165, 250, 0.5);
-  background: rgba(59, 130, 246, 0.16);
-  color: rgba(191, 219, 254, 0.98);
+  border: 1px solid ${paint.line(0.5)};
+  background: ${paint.fill(0.16)};
+  color: ${paint.ink};
   font: inherit;
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.7);
-    background: rgba(59, 130, 246, 0.22);
+    border-color: ${paint.line(0.7)};
+    background: ${paint.fill(0.22)};
   }
 
   &:disabled {
@@ -479,9 +477,9 @@ export const FilterChip = styled.button<{ $active: boolean }>`
   ${({ $active }) =>
     $active &&
     css`
-      border-color: rgba(96, 165, 250, 0.5);
-      background: rgba(59, 130, 246, 0.16);
-      color: rgba(191, 219, 254, 0.98);
+      border-color: ${paint.line(0.5)};
+      background: ${paint.fill(0.16)};
+      color: ${paint.ink};
     `}
 
   &:hover {
@@ -548,7 +546,7 @@ export const StudentCardButton = styled.button<{ $selected: boolean }>`
   padding: 11px 12px;
   border-radius: ${t.radiusMd};
   border: 2px solid ${t.border};
-  background: ${t.panel2};
+  background: var(--admin-roster-row, ${t.panel2});
   color: inherit;
   font: inherit;
   cursor: pointer;
@@ -557,24 +555,26 @@ export const StudentCardButton = styled.button<{ $selected: boolean }>`
   ${({ $selected }) =>
     $selected &&
     css`
-      border-color: rgba(96, 165, 250, 0.55);
-      background: rgba(59, 130, 246, 0.14);
-      box-shadow:
+      border-color: ${paint.line(0.55)};
+      background: ${paint.fill(0.14)};
+      box-shadow: var(
+        --admin-selection-shadow,
         0 0 0 1px rgba(96, 165, 250, 0.2),
-        0 0 20px rgba(59, 130, 246, 0.28);
+        0 0 20px rgba(59, 130, 246, 0.28)
+      );
     `}
 
   &:hover {
     border-color: ${t.borderStrong};
-    background: rgba(30, 41, 59, 0.92);
+    background: ${paint.hover};
   }
 
   ${({ $selected }) =>
     $selected &&
     css`
       &:hover {
-        border-color: rgba(96, 165, 250, 0.55);
-        background: rgba(59, 130, 246, 0.14);
+        border-color: ${paint.line(0.55)};
+        background: ${paint.fill(0.14)};
       }
     `}
 `;
@@ -740,9 +740,9 @@ export const IdentityNavButton = styled.button<{ $active: boolean }>`
   ${({ $active }) =>
     $active &&
     css`
-      border-color: rgba(96, 165, 250, 0.5);
-      background: rgba(59, 130, 246, 0.16);
-      color: rgba(191, 219, 254, 0.98);
+      border-color: ${paint.line(0.5)};
+      background: ${paint.fill(0.16)};
+      color: ${paint.ink};
     `}
 
   &:hover {
@@ -845,10 +845,10 @@ export const DayPill = styled.button<{ $selected: boolean; $isToday: boolean; $e
   ${({ $selected }) =>
     $selected &&
     css`
-      border-color: rgba(96, 165, 250, 0.55);
-      background: rgba(59, 130, 246, 0.16);
+      border-color: ${paint.line(0.55)};
+      background: ${paint.fill(0.16)};
       color: ${t.text};
-      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.18);
+      box-shadow: var(--admin-selection-shadow, 0 0 0 1px rgba(96, 165, 250, 0.18));
     `}
 `;
 
@@ -959,10 +959,10 @@ export const SectionPill = styled.button<{ $active: boolean }>`
   ${({ $active }) =>
     $active &&
     css`
-      border-color: rgba(96, 165, 250, 0.55);
-      background: rgba(59, 130, 246, 0.16);
+      border-color: ${paint.line(0.55)};
+      background: ${paint.fill(0.16)};
       color: ${t.text};
-      box-shadow: 0 0 0 1px rgba(96, 165, 250, 0.18);
+      box-shadow: var(--admin-selection-shadow, 0 0 0 1px rgba(96, 165, 250, 0.18));
     `}
 
   &:hover {

@@ -12,7 +12,7 @@ import {
   X,
 } from 'lucide-react';
 import styled from 'styled-components';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 import type {
   CurriculumCatalog,
   CurriculumTopic,
@@ -528,13 +528,13 @@ const SourceButton = styled.button`
   padding: 12px 14px;
   border-radius: ${t.radiusMd};
   border: 1px solid ${t.border};
-  background: rgba(15, 23, 42, 0.45);
+  background: ${paint.well(0.45)};
   color: ${t.muted};
   font: inherit;
   cursor: pointer;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.45);
+    border-color: ${paint.line(0.45)};
     color: ${t.text};
   }
 `;
@@ -560,21 +560,21 @@ const TopicButton = styled.button<{ $active: boolean; $locked?: boolean }>`
       $locked
         ? 'rgba(52, 211, 153, 0.45)'
         : $active
-          ? 'rgba(96, 165, 250, 0.55)'
+          ? paint.line(0.55)
           : t.border};
   background: ${({ $active, $locked }) =>
     $locked
       ? 'rgba(52, 211, 153, 0.12)'
       : $active
-        ? 'rgba(59, 130, 246, 0.16)'
-        : 'rgba(15, 23, 42, 0.45)'};
+        ? paint.fill(0.16)
+        : paint.well(0.45)};
   color: inherit;
   font: inherit;
   cursor: ${({ $locked }) => ($locked ? 'default' : 'pointer')};
   opacity: ${({ $locked }) => ($locked ? 0.92 : 1)};
 
   &:hover:not(:disabled) {
-    border-color: rgba(96, 165, 250, 0.45);
+    border-color: ${paint.line(0.45)};
   }
 
   &:disabled {
@@ -612,19 +612,19 @@ const StatusBadge = styled.span<{ $status: TopicStatus }>`
   border: 1px solid
     ${({ $status }) => {
       if ($status === 'none') return 'rgba(226, 232, 240, 0.35)';
-      if ($status === 'current') return 'rgba(96, 165, 250, 0.55)';
+      if ($status === 'current') return paint.line(0.55);
       if ($status === 'completed_warn') return 'rgba(251, 191, 36, 0.55)';
       return 'rgba(52, 211, 153, 0.55)';
     }};
   background: ${({ $status }) => {
     if ($status === 'none') return 'rgba(226, 232, 240, 0.14)';
-    if ($status === 'current') return 'rgba(96, 165, 250, 0.2)';
+    if ($status === 'current') return paint.line(0.2);
     if ($status === 'completed_warn') return 'rgba(251, 191, 36, 0.18)';
     return 'rgba(52, 211, 153, 0.18)';
   }};
   color: ${({ $status }) => {
     if ($status === 'none') return 'rgba(226, 232, 240, 0.88)';
-    if ($status === 'current') return '#93C5FD';
+    if ($status === 'current') return 'var(--admin-control-ink, #93C5FD)';
     if ($status === 'completed_warn') return '#FBBF24';
     return '#34D399';
   }};
@@ -640,14 +640,14 @@ const CheckSlot = styled.span<{ $active: boolean; $locked?: boolean }>`
       $locked
         ? 'rgba(52, 211, 153, 0.7)'
         : $active
-          ? 'rgba(96, 165, 250, 0.7)'
+          ? paint.line(0.7)
           : t.borderStrong};
   background: ${({ $active, $locked }) =>
     $locked
       ? 'rgba(52, 211, 153, 0.28)'
       : $active
-        ? 'rgba(59, 130, 246, 0.28)'
-        : 'rgba(15, 23, 42, 0.5)'};
+        ? paint.fill(0.28)
+        : paint.well(0.5)};
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -690,15 +690,15 @@ const GhostButton = styled.button`
 const PrimaryButton = styled.button`
   padding: 10px 16px;
   border-radius: 999px;
-  border: 1px solid rgba(96, 165, 250, 0.5);
-  background: rgba(59, 130, 246, 0.22);
-  color: rgba(219, 234, 254, 0.98);
+  border: 1px solid ${paint.line(0.5)};
+  background: ${paint.fill(0.22)};
+  color: ${paint.brightInk};
   font: inherit;
   font-size: 0.84rem;
   font-weight: 800;
   cursor: pointer;
 
   &:hover {
-    background: rgba(59, 130, 246, 0.3);
+    background: ${paint.fill(0.3)};
   }
 `;
