@@ -13,6 +13,7 @@ import { TekSeferlikHavalePage } from './pages/TekSeferlikHavalePage';
 import { OnboardingFormPage } from './pages/OnboardingFormPage';
 import { RegisterPrivatePage } from './pages/RegisterPrivatePage';
 import { AppRoutes } from './app/AppRoutes';
+import { DocumentTitle } from './app/DocumentTitle';
 import { OgrencilerPage } from './pages/OgrencilerPage';
 import { OgrenciDetailPage } from './pages/OgrenciDetailPage';
 import { DemoStudentsHubPage } from './pages/demo/DemoStudentsHubPage';
@@ -27,6 +28,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <GlobalStyle />
+      <DocumentTitle />
       <Routes>
         <Route path="/app/*" element={<AppRoutes />} />
         <Route path="/legal/x-akademi-gizlilik" element={<XAkademiPrivacyPage />} />
