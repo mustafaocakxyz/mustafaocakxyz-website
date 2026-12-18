@@ -258,6 +258,12 @@ const study: unknown = import.meta.env.DEV ? import.meta.env.VITE_ADMIN_STUDY : 
 /** Prism in production; development keeps the explicit comparison presets. */
 export function AdminDesignStudy() {
   const isAdminRoute = useMatch('/app/admin/*');
-  if (!isAdminRoute || (study !== 'obsidian' && study !== 'satin' && !isUpgrade(study))) return null;
+  const isLoginRoute = useMatch({ path: '/app', end: true });
+  if (
+    (!isAdminRoute && !isLoginRoute) ||
+    (study !== 'obsidian' && study !== 'satin' && !isUpgrade(study))
+  ) {
+    return null;
+  }
   return <StudyStyle $study={study} />;
 }

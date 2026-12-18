@@ -265,7 +265,7 @@ const bootSpin = keyframes`
 const BootScreen = styled.div`
   flex: 1;
   width: 100%;
-  min-height: 60vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -279,8 +279,8 @@ const BootSpinner = styled.div`
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  border: 3px solid rgba(148, 163, 184, 0.22);
-  border-top-color: ${paint.line(0.95)};
+  border: 3px solid var(--admin-line, rgba(148, 163, 184, 0.22));
+  border-top-color: var(--admin-accent, ${paint.line(0.95)});
   animation: ${bootSpin} 0.75s linear infinite;
 `;
 
@@ -312,7 +312,10 @@ const BootFill = styled.div<{ $pct: number }>`
   height: 100%;
   width: ${({ $pct }) => `${Math.max(0, Math.min(100, $pct))}%`};
   border-radius: inherit;
-  background: linear-gradient(90deg, ${paint.fill(0.85)}, ${paint.line(0.95)});
+  background: var(
+    --admin-primary-fill,
+    linear-gradient(90deg, ${paint.fill(0.85)}, ${paint.line(0.95)})
+  );
   transition: width 0.25s ease;
 `;
 
@@ -983,7 +986,7 @@ export function AdminPreviewPage() {
   if (isBootstrapping) {
     return (
       <PreviewShell>
-        <BootScreen>
+        <BootScreen data-admin-boot>
           <BootSpinner aria-hidden />
           <BootTitle>Admin paneli hazırlanıyor</BootTitle>
           <BootSub>Tüm öğrenci verileri yükleniyor. Bu yalnızca ilk açılışta olur.</BootSub>

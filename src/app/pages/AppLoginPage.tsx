@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { useAppAuth } from '../AppAuthContext';
-import { preview as t } from '../preview/adminPreviewTheme';
+import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 import {
   AccentButton,
   ContentCard,
@@ -67,8 +67,8 @@ const FieldInput = styled.input`
   outline: none;
 
   &:focus {
-    border-color: rgba(96, 165, 250, 0.55);
-    background: rgba(30, 41, 59, 0.92);
+    border-color: ${paint.line(0.55)};
+    background: ${paint.hover};
   }
 
   &::placeholder {
@@ -134,7 +134,7 @@ export function AppLoginPage() {
   return (
     <PreviewShell>
       <LoginBody>
-        <LoginCard as="form" onSubmit={handleSubmit}>
+        <LoginCard as="form" data-prism-login onSubmit={handleSubmit}>
           <Intro>
             <ContentTitle>Giriş</ContentTitle>
             <ContentSub>Gelişim programı uygulaması</ContentSub>

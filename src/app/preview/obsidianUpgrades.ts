@@ -111,6 +111,26 @@ export const obsidianUpgrades = {
       body ${DayPill} { padding-block: 9px; }
       body ${ContentTitle} { font-size: 1.08rem; }
 
+      body [data-prism-login] {
+        border-top-color: rgba(240, 240, 255, .26);
+        background:
+          linear-gradient(165deg, rgba(34, 34, 39, .82), rgba(16, 16, 18, .9)),
+          var(--admin-face);
+      }
+
+      body [data-prism-login] button {
+        border-color: transparent;
+        background: var(--admin-primary-fill);
+        color: var(--admin-primary-ink);
+        font-weight: 650;
+      }
+
+      body [data-prism-login] button:hover:not(:disabled) {
+        border-color: transparent;
+        background: var(--admin-primary-hover);
+        color: var(--admin-primary-ink);
+      }
+
       @media (max-width: 768px) {
         body ${IdentityCard} {
           padding: 17px 14px 12px;
