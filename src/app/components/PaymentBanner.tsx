@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Check } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 import { claimMyPayment, fetchMyPayment, type MyPayment } from '../api/payments';
@@ -24,7 +24,7 @@ const Line = styled.div<{ $done?: boolean }>`
     min-width: 0;
   }
 
-  svg {
+  > svg {
     flex: none;
     color: #34d399;
   }
@@ -87,6 +87,20 @@ const Button = styled.button<{ $look: 'main' | 'soft' | 'line' | 'text' }>`
   }
 `;
 
+const DismissButton = styled.button`
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 44px;
+  flex: none;
+  margin-left: -6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #aebaca;
+  cursor: pointer;
+`;
+
 const minimizedKey = (id: string) => `payment-minimized:${id}`;
 
 function readMinimized(id: string): boolean {
@@ -97,11 +111,23 @@ function readMinimized(id: string): boolean {
   }
 }
 
+/** Holds the due date it was cleared for, so a postponed payment shows again. */
+const dismissedKey = (id: string) => `payment-dismissed:${id}`;
+
+function readDismissed(payment: MyPayment): boolean {
+  try {
+    return localStorage.getItem(dismissedKey(payment.id)) === payment.dueDate;
+  } catch {
+    return false;
+  }
+}
+
 /** Payment reminder on the student home. Renders nothing when nothing is due. */
 export function PaymentBanner() {
   const navigate = useNavigate();
   const [payment, setPayment] = useState<MyPayment | null>(null);
   const [minimized, setMinimized] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
 
@@ -114,6 +140,7 @@ export function PaymentBanner() {
           if (!active) return;
           setPayment(next);
           setMinimized(next ? readMinimized(next.id) : false);
+          setDismissed(next ? readDismissed(next) : false);
         })
         // A failed payment check must never get in the way of the tasks.
         .catch(() => {});
@@ -140,13 +167,31 @@ export function PaymentBanner() {
     );
   }
 
-  if (copy.kind === 'line' || minimized) {
+  // Before the due date the student may clear it; from the due date on, only shrink.
+  const clearable = copy.kind === 'line';
+  if (clearable && dismissed) return null;
+
+  const handleDismiss = () => {
+    try {
+      localStorage.setItem(dismissedKey(payment.id), payment.dueDate);
+    } catch {
+      // Private mode: it just comes back on the next visit.
+    }
+    setDismissed(true);
+  };
+
+  if (clearable || minimized) {
     return (
       <Line>
         <span>{copy.line}</span>
         <Button type="button" $look="line" onClick={openPayment}>
           Öde
         </Button>
+        {clearable ? (
+          <DismissButton type="button" aria-label="Ödeme günüme kadar gizle" onClick={handleDismiss}>
+            <X size={18} />
+          </DismissButton>
+        ) : null}
       </Line>
     );
   }
