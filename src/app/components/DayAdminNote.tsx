@@ -55,13 +55,15 @@ const NoteTextarea = styled.textarea`
 
 const ReadNote = styled.p`
   margin: 0;
-  padding: 12px 14px;
-  border-radius: ${t.radiusSm};
-  border: 1px solid ${t.border};
-  background: ${t.panel2};
+  padding: 14px 14px 14px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 3px 0 0 #e35a9a, inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 22px rgba(0, 0, 0, 0.28);
   color: ${t.text};
   font-size: 0.95rem;
-  line-height: 1.55;
+  font-weight: 500;
+  line-height: 1.45;
   white-space: pre-wrap;
 `;
 

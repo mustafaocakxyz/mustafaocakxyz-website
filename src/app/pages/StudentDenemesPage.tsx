@@ -36,6 +36,8 @@ const DenemeScrollCard = styled(StudentPanelCard)`
   width: 100%;
   height: calc(100dvh - 148px);
   max-height: calc(100dvh - 148px);
+  border-color: transparent;
+  background: transparent;
 `;
 
 export function StudentDenemesPage() {

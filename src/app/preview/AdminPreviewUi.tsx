@@ -751,7 +751,7 @@ export const IdentityNavButton = styled.button<{ $active: boolean }>`
   }
 `;
 
-export const DaySliderPanel = styled.div`
+export const DaySliderPanel = styled.div<{ $glass?: boolean }>`
   width: 100%;
   max-width: 100%;
   min-width: 0;
@@ -760,9 +760,19 @@ export const DaySliderPanel = styled.div`
   border-radius: ${t.radiusLg};
   border: 1px solid ${t.border};
   background: ${t.panel};
+
+  ${({ $glass }) =>
+    $glass &&
+    css`
+      padding: 4px;
+      border-radius: 999px;
+      border-color: rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 20px rgba(0, 0, 0, 0.28);
+    `}
 `;
 
-export const DaySliderRow = styled.div<{ $extendable?: boolean }>`
+export const DaySliderRow = styled.div<{ $extendable?: boolean; $trio?: boolean }>`
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
@@ -799,9 +809,29 @@ export const DaySliderRow = styled.div<{ $extendable?: boolean }>`
       display: none;
     }
   }
+
+  ${({ $trio }) =>
+    $trio &&
+    css`
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      overflow: visible;
+      scroll-snap-type: none;
+
+      @media (max-width: 560px) {
+        display: grid;
+        overflow: visible;
+      }
+    `}
 `;
 
-export const DayPill = styled.button<{ $selected: boolean; $isToday: boolean; $extendable?: boolean }>`
+export const DayPill = styled.button<{
+  $selected: boolean;
+  $isToday: boolean;
+  $extendable?: boolean;
+  $glass?: boolean;
+}>`
   width: 100%;
   min-width: 0;
   padding: 10px 6px;
@@ -850,6 +880,29 @@ export const DayPill = styled.button<{ $selected: boolean; $isToday: boolean; $e
       color: ${t.text};
       box-shadow: var(--admin-selection-shadow, 0 0 0 1px rgba(96, 165, 250, 0.18));
     `}
+
+  ${({ $glass, $selected }) =>
+    $glass &&
+    $selected &&
+    css`
+      border-color: rgba(255, 255, 255, 0.22);
+      background:
+        radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 62%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+      color: #f4f7fb;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 4px 10px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(8px) saturate(1.2);
+      font-weight: 600;
+    `}
+
+  ${({ $glass, $selected }) =>
+    $glass &&
+    !$selected &&
+    css`
+      border-color: transparent;
+      background: transparent;
+      font-weight: 500;
+    `}
 `;
 
 export function PreviewDaySlider({
@@ -858,6 +911,8 @@ export function PreviewDaySlider({
   onSelect,
   todayIndex = 1,
   extendable = false,
+  appearance = 'default',
+  trio = false,
   onNearStart,
   onNearEnd,
 }: {
@@ -866,6 +921,9 @@ export function PreviewDaySlider({
   onSelect: (index: number) => void;
   todayIndex?: number;
   extendable?: boolean;
+  appearance?: 'default' | 'glass';
+  /** Student: previous, selected, next. Selected stays in the middle. */
+  trio?: boolean;
   onNearStart?: () => void;
   onNearEnd?: () => void;
 }) {
@@ -873,6 +931,24 @@ export function PreviewDaySlider({
   const edgeLockRef = useRef(false);
 
   useEffect(() => {
+    if (!trio || edgeLockRef.current) return;
+    if (selectedIndex <= 1 && onNearStart) {
+      edgeLockRef.current = true;
+      onNearStart();
+      window.setTimeout(() => {
+        edgeLockRef.current = false;
+      }, 400);
+    } else if (selectedIndex >= days.length - 2 && onNearEnd) {
+      edgeLockRef.current = true;
+      onNearEnd();
+      window.setTimeout(() => {
+        edgeLockRef.current = false;
+      }, 400);
+    }
+  }, [trio, selectedIndex, days.length, onNearStart, onNearEnd]);
+
+  useEffect(() => {
+    if (trio) return;
     const row = rowRef.current;
     if (!row) return;
     const selected = row.children[selectedIndex] as HTMLElement | undefined;
@@ -882,7 +958,7 @@ export function PreviewDaySlider({
       inline: 'center',
       block: 'nearest',
     });
-  }, [selectedIndex, days.length, extendable]);
+  }, [selectedIndex, days.length, extendable, trio]);
 
   useEffect(() => {
     if (!extendable) return;
@@ -912,21 +988,30 @@ export function PreviewDaySlider({
     return () => row.removeEventListener('scroll', onScroll);
   }, [extendable, onNearStart, onNearEnd, days.length]);
 
+  const indexes = trio
+    ? [selectedIndex - 1, selectedIndex, selectedIndex + 1]
+    : days.map((_, index) => index);
+
   return (
-    <DaySliderPanel>
-      <DaySliderRow ref={rowRef} $extendable={extendable}>
-        {days.map((day, index) => (
+    <DaySliderPanel $glass={appearance === 'glass'}>
+      <DaySliderRow ref={rowRef} $extendable={extendable && !trio} $trio={trio}>
+        {indexes.map((index) => {
+          const day = days[index];
+          if (!day) return <span key={`empty-${index}`} />;
+          return (
           <DayPill
             key={toDateKey(day)}
             type="button"
             $selected={index === selectedIndex}
             $isToday={index === todayIndex}
-            $extendable={extendable}
+            $extendable={extendable && !trio}
+            $glass={appearance === 'glass'}
             onClick={() => onSelect(index)}
           >
             {formatDayPill(day)}
           </DayPill>
-        ))}
+          );
+        })}
       </DaySliderRow>
     </DaySliderPanel>
   );
@@ -936,18 +1021,18 @@ export const SectionPillRow = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 8px;
-  padding: 10px;
-  border-radius: ${t.radiusLg};
-  border: 1px solid ${t.border};
-  background: ${t.panel};
+  padding: 4px;
+  border-radius: 16px;
+  border: 0;
+  background: var(--stu-track, ${t.panel});
 `;
 
 export const SectionPill = styled.button<{ $active: boolean }>`
   width: 100%;
   padding: 14px 16px;
   border-radius: ${t.radiusMd};
-  border: 1px solid ${t.border};
-  background: ${t.panel2};
+  border: 1px solid var(--stu-pill-line, ${t.border});
+  background: var(--stu-pill, ${t.panel2});
   color: ${t.muted};
   font: inherit;
   font-size: 0.95rem;
@@ -959,10 +1044,10 @@ export const SectionPill = styled.button<{ $active: boolean }>`
   ${({ $active }) =>
     $active &&
     css`
-      border-color: ${paint.line(0.55)};
-      background: ${paint.fill(0.16)};
-      color: ${t.text};
-      box-shadow: var(--admin-selection-shadow, 0 0 0 1px rgba(96, 165, 250, 0.18));
+      border-color: var(--stu-seg-line, ${paint.line(0.55)});
+      background: var(--stu-seg-on, ${paint.fill(0.16)});
+      color: var(--stu-on-blue, ${t.text});
+      box-shadow: var(--stu-seg-shadow, var(--admin-selection-shadow, 0 0 0 1px rgba(96, 165, 250, 0.18)));
     `}
 
   &:hover {

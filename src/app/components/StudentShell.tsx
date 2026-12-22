@@ -14,9 +14,22 @@ export const StudentShell = styled.div`
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  background: ${t.bg};
-  color: ${t.text};
-  font-family: ${t.font};
+  background: #070b12;
+  color: #f4f7fb;
+  --stu-blue: rgba(255, 255, 255, 0.14);
+  --stu-blue-soft: rgba(255, 255, 255, 0.1);
+  --stu-blue-line: rgba(255, 255, 255, 0.18);
+  --stu-blue-hover: rgba(255, 255, 255, 0.2);
+  --stu-on-blue: #f4f7fb;
+  --stu-ink: #070b12;
+  --stu-exam: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+  --stu-seg-on: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.06));
+  --stu-seg-line: rgba(255, 255, 255, 0.18);
+  --stu-seg-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --stu-track: rgba(0, 0, 0, 0.28);
+  --stu-pill: transparent;
+  --stu-pill-line: transparent;
+  font-family: "Avenir Next", Avenir, ${t.font};
   padding-left: env(safe-area-inset-left, 0px);
   padding-right: env(safe-area-inset-right, 0px);
 `;
@@ -62,8 +75,8 @@ export const StudentHomeTopBar = styled.header`
     'nav nav';
   gap: 8px;
   padding: 10px 12px;
-  border-bottom: 1px solid ${t.border};
-  background: ${t.panel};
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #070b12;
 
   @media (min-width: 640px) {
     grid-template-columns: minmax(0, 1fr) auto auto;
@@ -91,9 +104,9 @@ export const StudentHomeLogout = styled.button`
   grid-area: logout;
   padding: 7px 12px;
   border-radius: 999px;
-  border: 1px solid ${t.borderStrong};
-  background: ${t.panel2};
-  color: ${t.muted};
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  color: #c5d0dc;
   font: inherit;
   font-size: 0.78rem;
   font-weight: 700;
@@ -129,9 +142,9 @@ export const StudentHomeNavLink = styled(Link)`
   min-width: 0;
   padding: 8px 10px;
   border-radius: 999px;
-  border: 1px solid ${t.borderStrong};
-  background: ${t.panel2};
-  color: ${t.muted};
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  color: #c5d0dc;
   font: inherit;
   font-size: 0.78rem;
   font-weight: 700;
@@ -140,8 +153,8 @@ export const StudentHomeNavLink = styled(Link)`
   white-space: nowrap;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.5);
-    color: ${t.text};
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #f4f7fb;
   }
 `;
 
@@ -160,8 +173,8 @@ export const StudentSubTopBar = styled.header`
   flex-direction: column;
   gap: 8px;
   padding: 12px;
-  border-bottom: 1px solid ${t.border};
-  background: ${t.panel};
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: #070b12;
 
   @media (min-width: 640px) {
     flex-direction: row;
@@ -206,9 +219,9 @@ export const StudentSubLink = styled(Link)`
   min-width: 0;
   padding: 8px 10px;
   border-radius: 999px;
-  border: 1px solid ${t.borderStrong};
-  background: ${t.panel2};
-  color: ${t.muted};
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.03));
+  color: #c5d0dc;
   font: inherit;
   font-size: 0.78rem;
   font-weight: 700;
@@ -217,8 +230,8 @@ export const StudentSubLink = styled(Link)`
   white-space: nowrap;
 
   &:hover {
-    border-color: rgba(96, 165, 250, 0.5);
-    color: ${t.text};
+    border-color: rgba(255, 255, 255, 0.22);
+    color: #f4f7fb;
   }
 `;
 
@@ -238,8 +251,8 @@ export const StudentPanelCard = styled.section`
   box-sizing: border-box;
   padding: 12px;
   border-radius: ${t.radiusLg};
-  border: 1px solid ${t.border};
-  background: ${t.panel};
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: transparent;
   display: flex;
   flex-direction: column;
   gap: 12px;

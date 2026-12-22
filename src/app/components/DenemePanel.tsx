@@ -814,7 +814,7 @@ const ListHeaderRow = styled.div`
   justify-content: space-between;
   gap: 10px;
   padding-bottom: 4px;
-  background: ${t.panel};
+  background: var(--stu-ink, ${t.panel});
 
   @media (max-width: 560px) {
     align-items: flex-start;
@@ -830,13 +830,13 @@ const AddIconButton = styled.button`
   height: 40px;
   flex-shrink: 0;
   border-radius: 12px;
-  border: 1px solid ${t.accentBorder};
-  background: ${t.accentSoft};
-  color: ${t.text};
+  border: 1px solid var(--stu-blue-line, ${t.accentBorder});
+  background: var(--stu-blue, ${t.accentSoft});
+  color: var(--stu-on-blue, ${t.text});
   cursor: pointer;
 
   &:hover {
-    background: var(--admin-action-hover, rgba(199, 44, 121, 0.28));
+    background: var(--stu-blue-hover, var(--admin-action-hover, rgba(199, 44, 121, 0.28)));
   }
 `;
 
@@ -856,8 +856,8 @@ const FilterPill = styled.button<{ $active: boolean }>`
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
-  border: 1px solid ${(p) => (p.$active ? t.accentBorder : t.border)};
-  background: ${(p) => (p.$active ? t.accentSoft : t.panel2)};
+  border: 1px solid ${(p) => (p.$active ? 'var(--stu-blue-line, ' + t.accentBorder + ')' : t.border)};
+  background: ${(p) => (p.$active ? 'var(--stu-blue-soft, ' + t.accentSoft + ')' : t.panel2)};
   color: ${(p) => (p.$active ? t.text : t.muted)};
 
   &:hover {
@@ -1068,8 +1068,8 @@ const TopicChip = styled.span`
   gap: 6px;
   padding: 5px 10px;
   border-radius: 999px;
-  background: ${t.accentSoft};
-  border: 1px solid ${t.accentBorder};
+  background: var(--stu-blue-soft, ${t.accentSoft});
+  border: 1px solid var(--stu-blue-line, ${t.accentBorder});
   color: ${t.text};
   font-size: 0.78rem;
   font-weight: 650;
@@ -1094,7 +1094,7 @@ const CardList = styled.div`
 const Card = styled.div`
   border-radius: ${t.radiusMd};
   border: 1px solid ${t.border};
-  background: var(--admin-exam, linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.88)));
+  background: var(--stu-exam, var(--admin-exam, linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.88))));
   overflow: hidden;
 `;
 
@@ -1204,7 +1204,7 @@ const CardRight = styled.div`
   justify-content: center;
   gap: 8px;
   flex-shrink: 0;
-  width: 108px;
+  width: 88px;
 
   @media (max-width: 560px) {
     flex-direction: row;
@@ -1214,11 +1214,14 @@ const CardRight = styled.div`
 
 const NetBox = styled.div`
   display: flex;
+  width: 88px;
+  box-sizing: border-box;
+  flex: none;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 78px;
+  min-height: 76px;
   aspect-ratio: 1 / 0.92;
   padding: 10px 8px;
   border-radius: 14px;
@@ -1249,12 +1252,16 @@ const NetLabel = styled.div`
 `;
 
 const DurationRow = styled.div`
-  display: inline-flex;
+  display: flex;
+  width: 88px;
+  box-sizing: border-box;
+  flex: none;
   align-items: center;
   justify-content: center;
   gap: 6px;
+  min-height: 40px;
   padding: 7px 8px;
-  border-radius: 10px;
+  border-radius: 14px;
   background: rgba(251, 191, 36, 0.12);
   border: 1px solid rgba(251, 191, 36, 0.35);
   color: ${t.warn};

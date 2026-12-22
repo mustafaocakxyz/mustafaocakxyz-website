@@ -951,16 +951,16 @@ const AddBoxButton = styled.button`
   flex-shrink: 0;
   padding: 10px 14px;
   border-radius: 999px;
-  border: 1px solid ${t.accentBorder};
-  background: ${t.accentSoft};
-  color: ${t.text};
+  border: 1px solid var(--stu-blue-line, ${t.accentBorder});
+  background: var(--stu-blue, ${t.accentSoft});
+  color: var(--stu-on-blue, ${t.text});
   font: inherit;
   font-size: 0.84rem;
   font-weight: 800;
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: var(--admin-action-hover, rgba(199, 44, 121, 0.28));
+    background: var(--stu-blue-hover, var(--admin-action-hover, rgba(199, 44, 121, 0.28)));
   }
 
   &:disabled {
@@ -1129,7 +1129,7 @@ const Tile = styled.div`
   width: 100%;
   border-radius: ${t.radiusMd};
   border: 1px solid ${t.border};
-  background: var(--admin-exam, linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.88)));
+  background: var(--stu-exam, var(--admin-exam, linear-gradient(135deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.88))));
   overflow: hidden;
 `;
 

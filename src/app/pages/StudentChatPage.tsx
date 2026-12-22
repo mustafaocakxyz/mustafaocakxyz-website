@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { FileText, Image, Mic, Send } from 'lucide-react';
 import { Navigate } from 'react-router-dom';
 import styled from 'styled-components';
 import {
@@ -27,7 +28,6 @@ import {
 import { preview as t } from '../preview/adminPreviewTheme';
 import {
   ContentSub,
-  ContentTitle,
   ErrorText,
   LoadingText,
 } from '../preview/AdminPreviewUi';
@@ -49,6 +49,9 @@ const ChatPanel = styled(StudentPanelCard)`
   flex-direction: column;
   gap: 10px;
   overflow: hidden;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
 
   @media (min-width: 640px) {
     height: calc(100dvh - 160px);
@@ -90,28 +93,52 @@ const ComposerWrap = styled.div`
   gap: 8px;
 `;
 
-const Bubble = styled.div<{ $mine: boolean }>`
+const MessageRow = styled.div<{ $mine: boolean }>`
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
   align-self: ${({ $mine }) => ($mine ? 'flex-end' : 'flex-start')};
   max-width: min(88%, 480px);
+`;
+
+const CoachMark = styled.span`
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: #e35a9a;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 750;
+  box-shadow: 0 4px 10px rgba(227, 90, 154, 0.35);
+`;
+
+const Bubble = styled.div<{ $mine: boolean }>`
   min-width: 0;
   box-sizing: border-box;
-  padding: 10px 14px;
-  border-radius: ${t.radiusMd};
-  border: 1px solid ${({ $mine }) => ($mine ? t.accentBorder : t.border)};
-  background: ${({ $mine }) => ($mine ? t.accentSoft : t.panel2)};
-  color: ${t.text};
-  font-size: 0.92rem;
-  line-height: 1.45;
+  padding: 9px 12px 7px;
+  border-radius: ${({ $mine }) => ($mine ? '18px 18px 5px 18px' : '18px 18px 18px 5px')};
+  border: 0;
+  background: ${({ $mine }) => ($mine ? 'rgba(255,255,255,0.14)' : '#12161c')};
+  border: 1px solid ${({ $mine }) => ($mine ? 'rgba(255,255,255,0.18)' : 'rgba(255,255,255,0.08)')};
+  color: #fff;
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.35;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   word-break: break-word;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 16px rgba(0, 0, 0, 0.25);
 `;
 
-const Meta = styled.span`
+const Meta = styled.span<{ $mine?: boolean }>`
   display: block;
-  margin-top: 4px;
-  font-size: 0.72rem;
-  color: ${t.mutedSoft};
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 650;
+  color: ${({ $mine }) => ($mine ? 'rgba(255,255,255,0.75)' : '#93a4ba')};
 `;
 
 const AttachmentImage = styled.img`
@@ -172,7 +199,8 @@ const VoicePlayIcon = styled.span`
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: linear-gradient(135deg, ${t.accent} 0%, #9d174d 100%);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   color: #fff;
   font-size: 0.85rem;
   flex-shrink: 0;
@@ -197,43 +225,56 @@ const VoiceDuration = styled.span`
 `;
 
 const AttachButton = styled.label`
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  border: 1px solid ${t.borderStrong};
-  background: ${t.panel2};
-  color: ${t.muted};
-  font-size: 0.82rem;
+  gap: 4px;
+  color: #d5dee8;
+  font-size: 11px;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
+
+  span {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: #12161c;
+    color: #c5d0dc;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 14px rgba(0, 0, 0, 0.25);
+  }
 
   input {
     display: none;
   }
-
-  &:hover {
-    border-color: rgba(96, 165, 250, 0.5);
-    color: ${t.text};
-  }
 `;
 
 const VoiceButton = styled.button<{ $active?: boolean }>`
-  display: inline-flex;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  border: 1px solid
-    ${({ $active }) => ($active ? 'rgba(248, 113, 113, 0.7)' : t.borderStrong)};
-  background: ${({ $active }) => ($active ? t.dangerSoft : t.panel2)};
-  color: ${({ $active }) => ($active ? t.danger : t.muted)};
-  font-size: 0.82rem;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: ${({ $active }) => ($active ? '#f87171' : '#d5dee8')};
+  font-size: 11px;
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
+
+  span {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    background: ${({ $active }) => ($active ? 'rgba(248, 113, 113, 0.16)' : '#12161c')};
+    color: ${({ $active }) => ($active ? '#f87171' : '#c5d0dc')};
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 14px rgba(0, 0, 0, 0.25);
+  }
 
   &:disabled {
     opacity: 0.5;
@@ -243,13 +284,8 @@ const VoiceButton = styled.button<{ $active?: boolean }>`
 
 const Composer = styled.form`
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: flex-end;
-
-  @media (max-width: 480px) {
-    flex-direction: column;
-    align-items: stretch;
-  }
 `;
 
 const ComposerInput = styled.textarea`
@@ -257,13 +293,13 @@ const ComposerInput = styled.textarea`
   min-width: 0;
   width: 100%;
   box-sizing: border-box;
-  min-height: 48px;
+  min-height: 46px;
   max-height: 120px;
   padding: 12px 14px;
-  border-radius: ${t.radiusSm};
-  border: 1px solid ${t.border};
-  background: ${t.panel2};
-  color: ${t.text};
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #101318;
+  color: #f4f7fb;
   font-size: 0.92rem;
   font-family: inherit;
   resize: vertical;
@@ -279,19 +315,19 @@ const ComposerInput = styled.textarea`
 `;
 
 const SendButton = styled.button`
-  padding: 12px 18px;
-  border-radius: 999px;
-  border: 1px solid ${t.accentBorder};
-  background: linear-gradient(135deg, ${t.accent} 0%, #9d174d 100%);
+  width: 46px;
+  height: 46px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 16px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
   color: white;
-  font-weight: 800;
-  font-family: inherit;
   cursor: pointer;
-  box-shadow: 0 0 16px rgba(199, 44, 121, 0.28);
-
-  @media (max-width: 480px) {
-    width: 100%;
-  }
 
   &:disabled {
     opacity: 0.5;
@@ -668,12 +704,11 @@ export function StudentChatPage() {
 
       <StudentPageBody>
         <StudentPageFrame>
-          <ContentSub>Koçunla birebir mesajlaş. Metin, görsel, belge ve ses desteklenir.</ContentSub>
+          <ContentSub>Admin ile sohbet</ContentSub>
           {error ? <ErrorText>{error}</ErrorText> : null}
 
           <ChatPanel>
             <ChatPanelHead>
-              <ContentTitle>Koç</ContentTitle>
               {chatLoading ? <LoadingText>Sohbet yükleniyor...</LoadingText> : null}
             </ChatPanelHead>
             <MessageList
@@ -687,20 +722,26 @@ export function StudentChatPage() {
               {messages.map((message) => {
                 const mine = message.senderId === user.id;
                 return (
-                  <Bubble key={message.id} $mine={mine}>
-                    <MessageAttachment message={message} />
-                    {message.body ? message.body : null}
-                    <Meta>
-                      {formatClock(message.createdAt)}
-                      {message.editedAt ? ' · düzenlendi' : ''}
-                    </Meta>
-                  </Bubble>
+                  <MessageRow key={message.id} $mine={mine}>
+                    {mine ? null : <CoachMark>M</CoachMark>}
+                    <Bubble $mine={mine}>
+                      <MessageAttachment message={message} />
+                      {message.body ? message.body : null}
+                      <Meta $mine={mine}>
+                        {formatClock(message.createdAt)}
+                        {message.editedAt ? ' · düzenlendi' : ''}
+                      </Meta>
+                    </Bubble>
+                  </MessageRow>
                 );
               })}
             </MessageList>
             <ComposerWrap>
               <AttachRow>
                 <AttachButton>
+                  <span>
+                    <Image size={18} />
+                  </span>
                   Görsel
                   <input
                     ref={imageInputRef}
@@ -711,6 +752,9 @@ export function StudentChatPage() {
                   />
                 </AttachButton>
                 <AttachButton>
+                  <span>
+                    <FileText size={18} />
+                  </span>
                   Belge
                   <input
                     ref={docInputRef}
@@ -726,7 +770,10 @@ export function StudentChatPage() {
                   disabled={!threadId || sending}
                   onClick={() => void handleToggleVoice()}
                 >
-                  {recording ? 'Durdur & gönder' : 'Ses'}
+                  <span>
+                    <Mic size={18} />
+                  </span>
+                  {recording ? 'Durdur' : 'Ses'}
                 </VoiceButton>
               </AttachRow>
               <Composer onSubmit={(event) => void handleSend(event)}>
@@ -742,8 +789,8 @@ export function StudentChatPage() {
                     }
                   }}
                 />
-                <SendButton type="submit" disabled={!threadId || sending || !draft.trim()}>
-                  Gönder
+                <SendButton type="submit" aria-label="Gönder" disabled={!threadId || sending || !draft.trim()}>
+                  <Send size={18} />
                 </SendButton>
               </Composer>
             </ComposerWrap>

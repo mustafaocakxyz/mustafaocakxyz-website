@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ListChecks, Pencil, Video } from 'lucide-react';
 import { Navigate } from 'react-router-dom';
 import styled from 'styled-components';
 import {
@@ -62,12 +63,26 @@ const toneColor: Record<ProgressTone, string> = {
   muted: t.muted,
 };
 
-const toneSoft: Record<ProgressTone, string> = {
-  ok: t.successSoft,
-  warn: t.warnSoft,
-  bad: t.dangerSoft,
-  muted: 'rgba(148, 163, 184, 0.12)',
-};
+const Meter = styled.div`
+  display: flex;
+  gap: 5px;
+`;
+
+const MeterSeg = styled.i<{ $on: boolean; $tone: ProgressTone }>`
+  flex: 1;
+  height: 7px;
+  border-radius: 99px;
+  background: ${({ $on, $tone }) => ($on ? toneColor[$tone] : 'rgba(255,255,255,0.08)')};
+  box-shadow: ${({ $on, $tone }) =>
+    $on ? `0 0 10px color-mix(in srgb, ${toneColor[$tone]} 45%, transparent)` : 'none'};
+`;
+
+const TaskCount = styled.p`
+  margin: 0;
+  color: ${t.muted};
+  font-size: 0.82rem;
+  font-weight: 600;
+`;
 
 const IdentityCard = styled.section`
   width: 100%;
@@ -77,7 +92,9 @@ const IdentityCard = styled.section`
   padding: 14px;
   border-radius: ${t.radiusLg};
   border: 1px solid ${t.border};
-  background: ${t.panel};
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 16px 32px rgba(0, 0, 0, 0.4);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -92,7 +109,7 @@ const IdentityDate = styled.h2`
   margin: 0;
   font-size: 1.15rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.04em;
   line-height: 1.25;
   color: ${t.text};
   overflow-wrap: anywhere;
@@ -129,20 +146,21 @@ const ProgressValue = styled.span<{ $tone: ProgressTone }>`
   }
 `;
 
-const ProgressTrack = styled.div`
-  height: 10px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.65);
-  overflow: hidden;
+const GlassCard = styled(ContentCard)`
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 22px rgba(0, 0, 0, 0.28);
 `;
 
-const ProgressFill = styled.div<{ $pct: number; $tone: ProgressTone }>`
-  height: 100%;
-  width: ${({ $pct }) => `${Math.max(0, Math.min(100, $pct))}%`};
-  border-radius: inherit;
-  background: ${({ $tone }) => toneColor[$tone]};
-  box-shadow: 0 0 12px ${({ $tone }) => toneSoft[$tone]};
-  transition: width 0.2s ease, background 0.2s ease;
+const SectionHead = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #93a4ba;
+
+  h3 {
+    color: ${t.text};
+  }
 `;
 
 const SectionStack = styled.div`
@@ -407,13 +425,24 @@ export function StudentDashboardPage() {
               <ProgressLabel>Görev tamamlanma</ProgressLabel>
               <ProgressValue $tone={tone}>{progressLabel}</ProgressValue>
             </ProgressRow>
-            <ProgressTrack>
-              <ProgressFill $pct={progressPct} $tone={tone} />
-            </ProgressTrack>
+            <Meter>
+              {[0, 1, 2, 3].map((segment) => (
+                <MeterSeg
+                  key={segment}
+                  $tone={tone}
+                  $on={completionPercent !== null && segment < Math.round(Math.min(100, progressPct) / 25)}
+                />
+              ))}
+            </Meter>
+            <TaskCount>
+              {tasks.length === 0 ? '—' : `${tasks.filter((task) => task.completed).length} / ${tasks.length} görev`}
+            </TaskCount>
           </IdentityCard>
 
           <StudentContain>
             <PreviewDaySlider
+              appearance="glass"
+              trio
               days={days}
               selectedIndex={selectedIndex}
               onSelect={setSelectedIndex}
@@ -429,28 +458,37 @@ export function StudentDashboardPage() {
 
           <SectionGrid>
             <SectionStack>
-              <ContentCard>
-                <ContentTitle>Günlük görevler</ContentTitle>
-                <TaskList tasks={tasks} onToggle={handleToggleTask} />
-              </ContentCard>
+              <GlassCard>
+                <SectionHead>
+                  <ListChecks size={16} />
+                  <ContentTitle>Günlük görevler</ContentTitle>
+                </SectionHead>
+                <TaskList tasks={tasks} onToggle={handleToggleTask} variant="glass" />
+              </GlassCard>
 
-              <ContentCard>
-                <ContentTitle>Bugüne Notlar</ContentTitle>
+              <GlassCard>
+                <SectionHead>
+                  <Pencil size={16} />
+                  <ContentTitle>Bugüne Notlar</ContentTitle>
+                </SectionHead>
                 <DayAdminNote value={adminNote} readOnly />
-              </ContentCard>
+              </GlassCard>
             </SectionStack>
 
             <SectionStack>
-              <ContentCard>
+              <GlassCard>
                 <ContentTitle>Günlük form</ContentTitle>
-                <SubmissionForm value={submission} onChange={handleSubmissionChange} />
-              </ContentCard>
+                <SubmissionForm decorated value={submission} onChange={handleSubmissionChange} />
+              </GlassCard>
 
               {selectedMeeting ? (
-                <ContentCard>
-                  <ContentTitle>Görüşme</ContentTitle>
+                <GlassCard>
+                  <SectionHead>
+                    <Video size={16} />
+                    <ContentTitle>Görüşme</ContentTitle>
+                  </SectionHead>
                   <MeetingPanel meeting={selectedMeeting} readOnly />
-                </ContentCard>
+                </GlassCard>
               ) : null}
             </SectionStack>
           </SectionGrid>
