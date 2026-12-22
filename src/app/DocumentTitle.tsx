@@ -13,10 +13,12 @@ const TITLES: Record<string, string> = {
   '/app/admin/yca': 'Dün Tamamlama',
   '/app/admin/showcase': 'Kayda değer',
   '/app/admin/form-sonuclari': 'Form Sonuçları',
+  '/app/admin/odemeler': 'Ödemeler',
   '/app/student': 'Ana Sayfa',
   '/app/student/chat': 'Sohbet',
   '/app/student/denemeler': 'Denemeler',
   '/app/student/konu': 'Konu & Materyal',
+  '/app/student/odeme': 'Ödeme',
   '/app/assistant-test': 'Asistan Değerlendirmesi',
 };
 

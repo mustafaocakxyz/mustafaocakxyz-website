@@ -127,6 +127,7 @@ import {
   TopBarTitle,
 } from '../preview/AdminPreviewUi';
 import { resolvePublicDaysInProgram } from '../../lib/fetchPublicStudentShowcase';
+import { PaymentsTopBarLink } from '../components/PaymentsTopBarLink';
 import { adminPaint as paint, preview as t } from '../preview/adminPreviewTheme';
 
 const TopBarLead = styled.div`
@@ -1342,6 +1343,7 @@ export function AdminPreviewPage() {
               {chatUnreadTotal > 99 ? '99+' : chatUnreadTotal}
             </ChatUnreadBadge>
           </ChatGlowButton>
+          <PaymentsTopBarLink />
         </TopBarActions>
         <TopBarEnd>
           <TopBarIconButton

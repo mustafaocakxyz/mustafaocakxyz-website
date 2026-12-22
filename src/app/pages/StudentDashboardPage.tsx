@@ -15,6 +15,7 @@ import {
 } from '../api/appData';
 import { useAppAuth } from '../AppAuthContext';
 import { DayAdminNote } from '../components/DayAdminNote';
+import { PaymentBanner } from '../components/PaymentBanner';
 import { MeetingPanel } from '../components/MeetingPanel';
 import { SubmissionForm } from '../components/SubmissionForm';
 import {
@@ -419,6 +420,7 @@ export function StudentDashboardPage() {
 
       <StudentPageBody>
         <StudentPageFrame>
+          <PaymentBanner />
           <IdentityCard>
             <IdentityDate>{formatDayHeading(selectedDate)}</IdentityDate>
             <ProgressRow>

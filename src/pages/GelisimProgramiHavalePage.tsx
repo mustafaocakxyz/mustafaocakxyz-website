@@ -10,6 +10,7 @@ import {
   WarningText,
 } from '../components/PaymentUI';
 import { DetailLayout } from '../components/PageLayout';
+import { PAYMENT_ACCOUNT_NAME, PAYMENT_IBAN } from '../data/paymentInfo';
 
 export function GelisimProgramiHavalePage() {
   return (
@@ -20,11 +21,11 @@ export function GelisimProgramiHavalePage() {
           <InfoBlock>
             <InfoRow>
               <InfoLabel>İsim Soyisim</InfoLabel>
-              <InfoValue>MUSTAFA OCAK</InfoValue>
+              <InfoValue>{PAYMENT_ACCOUNT_NAME}</InfoValue>
             </InfoRow>
             <InfoRow>
               <InfoLabel>IBAN</InfoLabel>
-              <InfoValue>TR44 0001 0090 1103 6208 4050 02</InfoValue>
+              <InfoValue>{PAYMENT_IBAN}</InfoValue>
             </InfoRow>
           </InfoBlock>
         </SurfaceCard>

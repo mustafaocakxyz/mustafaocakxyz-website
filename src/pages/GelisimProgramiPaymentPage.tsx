@@ -9,8 +9,7 @@ import {
   ProductSubtitle,
 } from '../components/PaymentUI';
 import { DetailLayout } from '../components/PageLayout';
-
-const SHOPIER_URL = 'https://www.shopier.com/xakademi_xyz/48690880';
+import { GELISIM_SHOPIER_URL } from '../data/paymentInfo';
 
 export function GelisimProgramiPaymentPage() {
   return (
@@ -22,7 +21,7 @@ export function GelisimProgramiPaymentPage() {
         <PaymentOptionCard $delay="0.5s">
           <PaymentOptionLabel>Kart ile Ödeme</PaymentOptionLabel>
           <PaymentActionLink
-            href={SHOPIER_URL}
+            href={GELISIM_SHOPIER_URL}
             target="_blank"
             rel="noopener noreferrer"
           >
